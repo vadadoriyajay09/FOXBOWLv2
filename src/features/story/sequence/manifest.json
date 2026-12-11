@@ -1,0 +1,62 @@
+{
+  "pond-intro": {
+    "version": "40d52d88",
+    "frames": 48,
+    "source": {
+      "w": 1280,
+      "h": 720
+    },
+    "sets": {
+      "desktop": {
+        "w": 1280,
+        "h": 720,
+        "bytes": 1349684
+      },
+      "mobile": {
+        "w": 720,
+        "h": 405,
+        "bytes": 711738
+      }
+    }
+  },
+  "harvest": {
+    "version": "6eb47c8d",
+    "frames": 96,
+    "source": {
+      "w": 1280,
+      "h": 720
+    },
+    "sets": {
+      "desktop": {
+        "w": 1280,
+        "h": 720,
+        "bytes": 2787832
+      },
+      "mobile": {
+        "w": 720,
+        "h": 405,
+        "bytes": 1450350
+      }
+    }
+  },
+  "drying-timelapse": {
+    "version": "ee63f0ea",
+    "frames": 64,
+    "source": {
+      "w": 1280,
+      "h": 720
+    },
+    "sets": {
+      "desktop": {
+        "w": 1280,
+        "h": 720,
+        "bytes": 3343012
+      },
+      "mobile": {
+        "w": 720,
+        "h": 405,
+        "bytes": 1654366
+      }
+    }
+  }
+}

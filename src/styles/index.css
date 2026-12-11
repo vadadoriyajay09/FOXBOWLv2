@@ -1,0 +1,169 @@
+/* Foxbowl design system: one source of truth for fonts + colour tokens.
+   Fonts: Fraunces (display) + Inter (body) only, self-hosted via @fontsource.
+   NOTE: no `scroll-behavior: smooth` anywhere. Lenis owns scrolling. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/inter/index.css';
+@import 'tailwindcss';
+
+@theme {
+  /* ---------- Typography ---------- */
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---------- Story palette: the colour journey, pond → bowl ---------- */
+  /* 1. Dawn pond: pale blue-grey */
+  --color-dawn-50: #f1f4f5;
+  --color-dawn-100: #dfe6e9;
+  --color-dawn-200: #c4d0d5;
+  --color-dawn-400: #8b9fa8;
+  --color-dawn-600: #5a6e78;
+  --color-dawn-900: #26333a;
+
+  /* 2. Lotus pink */
+  --color-lotus-50: #fbf1f2;
+  --color-lotus-100: #f6dfe3;
+  --color-lotus-200: #efc4cc;
+  --color-lotus-400: #dd8fa0;
+  --color-lotus-600: #b85a73;
+
+  /* 4. Sun-drying gold */
+  --color-sun-100: #f8ebcc;
+  --color-sun-200: #f1d698;
+  --color-sun-400: #e3b04f;
+  --color-sun-600: #b9852a;
+
+  /* 5. Kadai: dark roasted brown + ember */
+  --color-kadai-700: #3d261b;
+  --color-kadai-800: #2b1a12;
+  --color-kadai-900: #1b100b;
+  --color-ember: #d2561c;
+
+  /* 7. Foxbowl brand (sampled from the logo and packet) */
+  --color-fox-50: #fff4e8;
+  --color-fox-100: #fde2c3;
+  --color-fox-300: #f4a85e;
+  --color-fox-500: #e57a1f; /* primary: packet orange */
+  --color-fox-600: #a64f10; /* text on cream (WCAG AA) */
+  --color-fox-700: #873f0b;
+  --color-cream-50: #fdf9f2;
+  --color-cream-100: #f8efe0; /* page background */
+  --color-cream-200: #f1e1c7;
+  --color-cream-300: #edcfa4; /* packet cream */
+  --color-cocoa-500: #8a5a48;
+  --color-cocoa-700: #5c3427; /* logo brown */
+  --color-cocoa-900: #33201a;
+  --color-leaf-400: #9cc94a; /* packet lime accent, use sparingly */
+  --color-leaf-600: #6f9a2a;
+
+  /* Neutrals */
+  --color-ink: #1f1814;
+  --color-ink-soft: #5b4f48;
+  --color-line: #e6d8c3;
+
+  /* ---------- Motion ---------- */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-film: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- Layout ---------- */
+  --container-site: 80rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream-100);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-fox-500);
+    color: var(--color-cream-50);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-fox-500);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis recommended base styles (smooth scrolling is done in JS, never CSS) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s var(--ease-soft), color 0.3s var(--ease-soft), transform 0.3s var(--ease-soft);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--color-fox-500); color: var(--color-ink); } /* ink on packet orange: 5.9:1 */
+  .btn-primary:hover { background: var(--color-fox-300); }
+  .btn-ghost { border: 1px solid currentColor; }
+  .btn-ghost:hover { background: var(--color-ink); color: var(--color-cream-50); border-color: var(--color-ink); }
+}
+
+/* ---------- Story loops (transform only). Paused while their scene is off stage. ---------- */
+@keyframes mist-drift {
+  from { transform: translate3d(-4%, 0, 0); }
+  to { transform: translate3d(4%, 0, 0); }
+}
+@keyframes cue-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes ripple-breathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.06); opacity: 0.25; }
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, -6px, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, 6px, 0) rotate(3deg); }
+}
+.story-loop { animation-play-state: paused; }
+.is-live .story-loop { animation-play-state: running; }
+.is-live [data-anim] { will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

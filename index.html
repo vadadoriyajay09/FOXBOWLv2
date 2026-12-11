@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foxbowl | From Bihar’s Ponds to Your Bowl. Roasted Makhana</title>
+    <meta name="description" content="Foxbowl makhana: lotus seeds hand-gathered from the ponds of Bihar, sun-dried and roasted, never fried." />
+    <meta name="theme-color" content="#f8efe0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Foxbowl" />
+    <meta property="og:title" content="Foxbowl | From Bihar’s Ponds to Your Bowl. Roasted Makhana" />
+    <meta property="og:description" content="Foxbowl makhana: lotus seeds hand-gathered from the ponds of Bihar, sun-dried and roasted, never fried." />
+    <meta property="og:image" content="/web-app-manifest-512x512.png" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2" />
+    <style>
+      /* boot hero (see the template in <body>); mirrors story v2 scene 1 (V2Pond) at the top */
+      #boot-hero { position: fixed; inset: 0; overflow: hidden; background: #26333a }
+      .bh-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+      .bh-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 55svh; background: linear-gradient(0deg, rgba(16,20,22,.78) 0%, rgba(16,20,22,.45) 45%, rgba(16,20,22,0) 100%) }
+      .bh-line {
+        position: absolute; left: 0; right: 0; bottom: 15svh; margin: 0 auto; padding: 0 1.5rem; max-width: 64rem;
+        text-align: center; color: #fdf9f2; font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+        font-size: clamp(2.3rem, 5.2vw, 5rem); line-height: 1.03; letter-spacing: -0.015em; text-wrap: balance;
+      }
+      @media (min-width: 768px) {
+        .bh-line { bottom: 13svh }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      Static first paint for the home page: the first frame of the pond film and the hero line,
+      shown before any JavaScript runs (fast FCP/LCP on slow phones). It sits in a <template> so other
+      pages never download its images; the script copies it into #root only on "/". React replaces it
+      on its first render with the identical live hero.
+    -->
+    <template id="boot-hero-tpl">
+      <div id="boot-hero" aria-hidden="true">
+        <img src="/src/assets/story/posters/pond-intro.webp" alt="" width="1280" height="720" fetchpriority="high" class="bh-fill" />
+        <div class="bh-scrim"></div>
+        <p class="bh-line">It starts in the ponds of Bihar.</p>
+      </div>
+    </template>
+    <script>
+      if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.getElementById('root').appendChild(document.getElementById('boot-hero-tpl').content.cloneNode(true))
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
